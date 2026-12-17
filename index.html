@@ -314,23 +314,23 @@
 
     <div class="list" id="list"></div>
   </div>
-  <script>
-    const STORAGE_KEY = "assiette_visible_suivi_v1";
+        <script>
+    const STORAGE_KEY = "assiette_visible_suivi_v2";
 
     const DEFAULT_ITEMS = [
-      { id: 1, name: "Pizza Time", city: "Viry-Châtillon", street: "142 Av. du Général de Gaulle", status: "TODO" },
-      { id: 2, name: "Wolly Wings", city: "Viry-Châtillon", street: "142 Av. du Général de Gaulle", status: "TODO" },
-      { id: 3, name: "Woodiz", city: "Viry-Châtillon", street: "21 Rue Pasteur", status: "TODO" },
-      { id: 4, name: "T-Rex", city: "Viry-Châtillon", street: "13 Av. Guillaumet", status: "TODO" },
-      { id: 5, name: "Le Kebab du Coin", city: "Viry-Châtillon", street: "60 Av. du Général de Gaulle", status: "TODO" },
-      { id: 6, name: "O'Tacos", city: "Juvisy-sur-Orge", street: "5 Av. d'Estienne d'Orves", status: "TODO" },
-      { id: 7, name: "Jardin du Kohistan", city: "Juvisy-sur-Orge", street: "26 Rue Pasteur", status: "TODO" },
-      { id: 8, name: "Chicken Street", city: "Juvisy-sur-Orge", street: "13 Rue de Draveil", status: "TODO" },
-      { id: 9, name: "Chicken Spot", city: "Juvisy-sur-Orge", street: "61 Rue Monttessuy", status: "TODO" },
-      { id: 10, name: "Chicken Street", city: "Athis-Mons", street: "29 Av. François Mitterrand", status: "TODO" },
-      { id: 11, name: "Five Pizza Original", city: "Athis-Mons", street: "122 Av. François Mitterrand", status: "TODO" },
-      { id: 12, name: "Phuket Wok", city: "Athis-Mons", street: "19 Rue Étienne Lebeau", status: "TODO" },
-      { id: 13, name: "Sushi Story", city: "Athis-Mons", street: "112 Av. François Mitterrand", status: "TODO" }
+      { id: 101, name: "JFK Burgers", city: "Viry-Châtillon", street: "60 Av. du Général de Gaulle", status: "TODO" },
+      { id: 102, name: "Tasty One", city: "Viry-Châtillon", street: "Secteur Viry-Châtillon", status: "TODO" },
+      { id: 103, name: "B-Street", city: "Viry-Châtillon", street: "Secteur Viry-Châtillon", status: "TODO" },
+      { id: 104, name: "Night Burger 91", city: "Viry-Châtillon", street: "Secteur 91 / Viry-Châtillon", status: "TODO" },
+      { id: 105, name: "TacosExpress91", city: "Viry-Châtillon", street: "Secteur 91 / Viry-Châtillon", status: "TODO" },
+      { id: 106, name: "Krousty Night", city: "Viry-Châtillon", street: "Secteur 91 / Viry-Châtillon", status: "TODO" },
+      { id: 107, name: "MyTacos91", city: "Viry-Châtillon", street: "Secteur 91 / Viry-Châtillon", status: "TODO" },
+      { id: 108, name: "O'Braisé", city: "Juvisy-sur-Orge", street: "Juvisy-sur-Orge", status: "TODO" },
+      { id: 109, name: "Crousty Game", city: "Juvisy-sur-Orge", street: "Juvisy-sur-Orge", status: "TODO" },
+      { id: 110, name: "LüKS Kebab", city: "Athis-Mons", street: "Athis-Mons", status: "TODO" },
+      { id: 111, name: "Tasty Crousty", city: "Athis-Mons", street: "Athis-Mons", status: "TODO" },
+      { id: 112, name: "Da Asian Food", city: "Athis-Mons", street: "Athis-Mons", status: "TODO" },
+      { id: 113, name: "Poka Meha", city: "Athis-Mons", street: "Athis-Mons", status: "TODO" }
     ];
 
     const STATUS_CYCLE = ["TODO", "DONE", "REPASS"];
@@ -478,7 +478,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "suivi-assiette-visible.csv";
+      a.download = "suivi-assiette-visible-vague2.csv";
       a.click();
       URL.revokeObjectURL(url);
     });
