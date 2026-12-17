@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suivi terrain — L’assiette visible</title>
+  <style>
+    :root {
+      --bg: #f6f4fa;
+      --card: #ffffff;
+      --lilac: #cbb8f0;
+      --lilac-soft: #ebe3fa;
+      --plum: #3d2466;
+      --plum-mid: #6d4ca3;
+      --text: #26183d;
+      --muted: #685c7d;
+      --border: #dfd6f2;
+      --ok-bg: #e7f6ee;
+      --ok-text: #1c6b43;
+      --warn-bg: #fff4df;
+      --warn-text: #8a5300;
+      --neutral-bg: #f1eef7;
+      --neutral-text: #4c3f66;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.4;
+    }
+
+    .app {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: var(--lilac);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--plum);
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--plum);
+      opacity: 0.88;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      border: 1px solid var(--plum);
+      background: var(--plum);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--plum);
+      border-color: var(--border);
+    }
+
+    .btn-small {
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .stat.active {
+      border-color: var(--plum);
+      box-shadow: 0 0 0 2px var(--lilac-soft);
+    }
+
+    .stat-num {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--plum);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .add-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1.2fr auto;
+      gap: 8px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--plum);
+      color: #fff;
+      border-color: var(--plum);
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-main {
+      min-width: 0;
+    }
+
+    .item-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--plum);
+    }
+
+    .item-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .item-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .status-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .s-todo {
+      background: var(--neutral-bg);
+      color: var(--neutral-text);
+    }
+
+    .s-done {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .s-repass {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .del-btn {
+      background: transparent;
+      border: 1px solid #eadff7;
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      .add-grid {
+        grid-template-columns: 1fr;
+      }
+      .item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .item-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div>
+        <div class="brand-title">L’assiette visible</div>
+        <div class="brand-sub">Suivi dépôt flyers QR · Viry · Juvisy · Athis</div>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-light btn-small" id="exportBtn" type="button">Export CSV</button>
+        <button class="btn btn-light btn-small" id="resetBtn" type="button">Réinitialiser</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat active" data-filter-status="ALL">
+        <div class="stat-num" id="countAll">0</div>
+        <div class="stat-label">Total snacks</div>
+      </div>
+      <div class="stat" data-filter-status="DONE">
+        <div class="stat-num" id="countDone">0</div>
+        <div class="stat-label">Déposés</div>
+      </div>
+      <div class="stat" data-filter-status="REPASS">
+        <div class="stat-num" id="countRepass">0</div>
+        <div class="stat-label">À repasser</div>
+      </div>
+    </div>
+
+    <form class="card add-grid" id="addForm">
+      <input type="text" id="nameInput" placeholder="Nom du snack" required />
+      <select id="cityInput">
+        <option value="Viry-Châtillon">Viry-Châtillon</option>
+        <option value="Juvisy-sur-Orge">Juvisy-sur-Orge</option>
+        <option value="Athis-Mons">Athis-Mons</option>
+      </select>
+      <input type="text" id="streetInput" placeholder="Rue / avenue" required />
+      <button class="btn" type="submit">Ajouter</button>
+    </form>
+
+    <div class="filters" id="cityFilters">
+      <button class="chip active" data-city="ALL" type="button">Toutes villes</button>
+      <button class="chip" data-city="Viry-Châtillon" type="button">Viry-Châtillon</button>
+      <button class="chip" data-city="Juvisy-sur-Orge" type="button">Juvisy-sur-Orge</button>
+      <button class="chip" data-city="Athis-Mons" type="button">Athis-Mons</button>
+    </div>
+
+    <div class="list" id="list"></div>
+  </div>
+  <script>
+    const STORAGE_KEY = "assiette_visible_suivi_v1";
+
+    const DEFAULT_ITEMS = [
+      { id: 1, name: "Pizza Time", city: "Viry-Châtillon", street: "142 Av. du Général de Gaulle", status: "TODO" },
+      { id: 2, name: "Wolly Wings", city: "Viry-Châtillon", street: "142 Av. du Général de Gaulle", status: "TODO" },
+      { id: 3, name: "Woodiz", city: "Viry-Châtillon", street: "21 Rue Pasteur", status: "TODO" },
+      { id: 4, name: "T-Rex", city: "Viry-Châtillon", street: "13 Av. Guillaumet", status: "TODO" },
+      { id: 5, name: "Le Kebab du Coin", city: "Viry-Châtillon", street: "60 Av. du Général de Gaulle", status: "TODO" },
+      { id: 6, name: "O'Tacos", city: "Juvisy-sur-Orge", street: "5 Av. d'Estienne d'Orves", status: "TODO" },
+      { id: 7, name: "Jardin du Kohistan", city: "Juvisy-sur-Orge", street: "26 Rue Pasteur", status: "TODO" },
+      { id: 8, name: "Chicken Street", city: "Juvisy-sur-Orge", street: "13 Rue de Draveil", status: "TODO" },
+      { id: 9, name: "Chicken Spot", city: "Juvisy-sur-Orge", street: "61 Rue Monttessuy", status: "TODO" },
+      { id: 10, name: "Chicken Street", city: "Athis-Mons", street: "29 Av. François Mitterrand", status: "TODO" },
+      { id: 11, name: "Five Pizza Original", city: "Athis-Mons", street: "122 Av. François Mitterrand", status: "TODO" },
+      { id: 12, name: "Phuket Wok", city: "Athis-Mons", street: "19 Rue Étienne Lebeau", status: "TODO" },
+      { id: 13, name: "Sushi Story", city: "Athis-Mons", street: "112 Av. François Mitterrand", status: "TODO" }
+    ];
+
+    const STATUS_CYCLE = ["TODO", "DONE", "REPASS"];
+    const STATUS_LABEL = {
+      TODO: "À faire",
+      DONE: "Déposé",
+      REPASS: "À repasser"
+    };
+    const STATUS_CLASS = {
+      TODO: "s-todo",
+      DONE: "s-done",
+      REPASS: "s-repass"
+    };
+
+    let items = loadItems();
+    let selectedCity = "ALL";
+    let selectedStatus = "ALL";
+
+    function loadItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [...DEFAULT_ITEMS];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...DEFAULT_ITEMS];
+      } catch {
+        return [...DEFAULT_ITEMS];
+      }
+    }
+
+    function saveItems() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function nextStatus(current) {
+      const idx = STATUS_CYCLE.indexOf(current);
+      return STATUS_CYCLE[(idx + 1) % STATUS_CYCLE.length];
+    }
+
+    function render() {
+      document.getElementById("countAll").textContent = items.length;
+      document.getElementById("countDone").textContent = items.filter(i => i.status === "DONE").length;
+      document.getElementById("countRepass").textContent = items.filter(i => i.status === "REPASS").length;
+
+      document.querySelectorAll(".stat").forEach(el => {
+        el.classList.toggle("active", el.dataset.filterStatus === selectedStatus);
+      });
+
+      document.querySelectorAll("#cityFilters .chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.city === selectedCity);
+      });
+
+      const filtered = items.filter(item => {
+        const cityOk = selectedCity === "ALL" || item.city === selectedCity;
+        const statusOk = selectedStatus === "ALL" || item.status === selectedStatus;
+        return cityOk && statusOk;
+      });
+
+      const listEl = document.getElementById("list");
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">Aucun snack sur ce filtre.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => `
+        <div class="item">
+          <div class="item-main">
+            <div class="item-name">${escapeHtml(item.name)}</div>
+            <div class="item-meta">${escapeHtml(item.city)} · ${escapeHtml(item.street)}</div>
+          </div>
+          <div class="item-controls">
+            <button class="status-btn ${STATUS_CLASS[item.status]}" type="button" onclick="toggleStatus(${item.id})">
+              ${STATUS_LABEL[item.status]}
+            </button>
+            <button class="del-btn" type="button" onclick="deleteItem(${item.id})" aria-label="Supprimer">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleStatus(id) {
+      items = items.map(item => item.id === id ? { ...item, status: nextStatus(item.status) } : item);
+      saveItems();
+      render();
+    }
+
+    function deleteItem(id) {
+      items = items.filter(item => item.id !== id);
+      saveItems();
+      render();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.getElementById("addForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const nameInput = document.getElementById("nameInput");
+      const cityInput = document.getElementById("cityInput");
+      const streetInput = document.getElementById("streetInput");
+
+      const name = nameInput.value.trim();
+      const street = streetInput.value.trim();
+      if (!name || !street) return;
+
+      items.unshift({
+        id: Date.now(),
+        name,
+        city: cityInput.value,
+        street,
+        status: "TODO"
+      });
+
+      saveItems();
+      render();
+      nameInput.value = "";
+      streetInput.value = "";
+      nameInput.focus();
+    });
+
+    document.querySelectorAll("#cityFilters .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedCity = btn.dataset.city;
+        render();
+      });
+    });
+
+    document.querySelectorAll(".stat").forEach(stat => {
+      stat.addEventListener("click", () => {
+        const next = stat.dataset.filterStatus;
+        selectedStatus = selectedStatus === next && next !== "ALL" ? "ALL" : next;
+        render();
+      });
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const rows = [["Nom", "Commune", "Rue", "Statut"]];
+      items.forEach(i => rows.push([i.name, i.city, i.street, STATUS_LABEL[i.status]]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "suivi-assiette-visible.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("Réinitialiser la liste de départ ?")) return;
+      items = [...DEFAULT_ITEMS];
+      saveItems();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
